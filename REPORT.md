@@ -2,7 +2,9 @@
 
 **שם:** פנינה מלק
 
-**הערה על אופן ההגשה:** הוגש במצב offline. הרשת שלי מסוננת ב־NetFree והחיבור ל־Langfuse ול־GitHub נחסם, ולכן כל הריצות מקומיות (`runs/*.json`), בלי קישור ל־Langfuse ובלי PRs. הקוד, המשימות והשער נבדקו מקומית.
+**הערה על אופן ההגשה:** הרשת שלי מסוננת ב־NetFree והחיבור ל־Langfuse נחסם, ולכן הריצות מקומיות ואין קישור ל־Langfuse. את השער חיברתי ל־GitHub Actions במצב `python gate.py` (בלי Secrets), והתוצאות מופיעות ב־Summary של הריצה.
+
+**ריפו:** https://github.com/psh2135/lesson-04-research-evals
 
 כל המספרים מהרצה עם המודל המדומה (`LLM_BACKEND=sim`), 30 משימות × 3 ניסיונות.
 
@@ -79,6 +81,11 @@
 
 נכון שהשער חסם: בלי הכלל הסוכן עונה משמועות ומפרסומות על שאלות שאין להן מקור. כלל אי־הרגרסיה תפס את זה גם כשהממוצעים נראו סבירים.
 
-- PR שעבר: לא נפתח (אין גישה ל־GitHub)
-- PR שנחסם: לא נפתח
-- צילום ההערה ב־PR: אין. בקובץ `.github/workflows/eval-gate.yml` ה־workflow מוכן להרצה.
+- PR שעבר (`ACTIVE = "v3"`): https://github.com/psh2135/lesson-04-research-evals/pull/1
+- PR שנחסם (נמחק מ־v3 הכלל "כתבי במפורש מה לא מצאת"): https://github.com/psh2135/lesson-04-research-evals/pull/2
+- ריצת השער שנכשלה: https://github.com/psh2135/lesson-04-research-evals/actions/runs/51055825238/job/157639270561?pr=2
+- צילום מסך של התוצאה: `gate-blocked.png` בריפו
+
+![gate blocked](gate-blocked.png)
+
+בלי Langfuse אין הערה אוטומטית בתוך ה־PR, ולכן במקומה יש את הטבלה ב־Summary של הריצה (הצילום למעלה).
