@@ -1,0 +1,27 @@
+name: research-eval-gate
+
+on:
+  pull_request:
+    paths: ["research/**", "evals/**", "gate.py", "thresholds.json", "baseline.json"]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: eval-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LLM_BACKEND: sim
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python gate.py
